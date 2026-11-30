@@ -33,14 +33,14 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link href="/" className="flex items-center gap-3 group shrink-0">
             <img
               src="/images/logo.png"
               alt="614 Restore"
               className="h-14 w-14 object-contain drop-shadow-lg group-hover:scale-105 transition-transform"
             />
             <div className="hidden sm:block">
-              <span className="text-xl font-heading font-bold text-white tracking-wide">
+              <span className="text-xl font-heading font-bold text-white tracking-wide whitespace-nowrap">
                 614 <span className="text-red-500">Restore</span>
               </span>
             </div>
@@ -51,7 +51,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="px-4 py-2 text-sm font-medium text-steel-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200"
+                className="px-3 xl:px-4 py-2 text-sm font-medium whitespace-nowrap text-steel-300 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-200"
               >
                 {link.label}
               </Link>
@@ -61,7 +61,7 @@ export default function Navbar() {
           <div className="hidden lg:flex items-center gap-4">
             <a
               href="tel:6148088899"
-              className="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-lg hover:scale-105"
+              className="flex items-center gap-2 whitespace-nowrap bg-red-600 hover:bg-red-700 text-white px-4 xl:px-5 py-2.5 rounded-lg font-semibold text-sm transition-all shadow-lg hover:scale-105"
             >
               <Phone className="w-4 h-4" />
               (614) 808-8899
