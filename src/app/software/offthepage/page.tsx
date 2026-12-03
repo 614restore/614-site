@@ -340,6 +340,22 @@ export default function OffThePagePage() {
               placement="footer-cta"
               className="!bg-white !text-steel-900 hover:!bg-steel-100"
             />
+            <div className="mt-4">
+              <a
+                href="https://www.indieappcircle.com/apps/j572xkpxwspqs5hh0k7p0rnbm18kbd3h?utm_source=badge&ref=EODhKi"
+                target="_blank"
+                rel="noopener"
+                className="inline-block"
+              >
+                <img
+                  src="https://www.indieappcircle.com/badge/j572xkpxwspqs5hh0k7p0rnbm18kbd3h.svg?theme=light"
+                  alt="Give us feedback on IndieAppCircle"
+                  width={216}
+                  height={54}
+                  style={{ border: 0 }}
+                />
+              </a>
+            </div>
           </div>
         </div>
       </section>
