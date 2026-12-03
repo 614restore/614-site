@@ -78,7 +78,7 @@ const tools = [
       'Study Room over FaceTime for up to 32',
       'Mock interviews and live interview hints',
     ],
-    offer: 'Free to try for 3 days · $1.99 once',
+    offer: 'Free to try for 3 days · $4.99 once',
     link: '/software/offthepage',
     external: false,
     cta: 'See Off the Page →',
