@@ -28,9 +28,9 @@ export default function About() {
             <span className="inline-block text-red-600 font-semibold text-sm uppercase tracking-[0.15em] mb-3">
               Our Story
             </span>
-            <h2 className="text-4xl sm:text-5xl font-heading font-bold text-steel-900 mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-heading font-bold text-steel-900 mb-6 leading-tight">
               Meet <span className="text-red-600">Jeff</span>
-            </h2>
+            </h1>
             <div className="space-y-4 text-steel-600 leading-relaxed">
               <p>
                 After years in the fitness industry — helping people become their best selves —

@@ -6,18 +6,42 @@ import Footer from '@/components/Footer'
 import AppStoreButton from '@/components/AppStoreButton'
 import DailyChallenge from './_daily/DailyChallenge'
 import { shareParams } from './_daily/share'
+import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, SITE_URL, jsonLd, pageMetadata } from '@/lib/seo'
 
 const metadata: Metadata = {
-  title: 'Off the Page: Read Aloud, Study & Interview Prep | 614 Restore',
-  description:
-    'Off the Page for iPhone and iPad reads anything aloud, records lectures, turns notes into study guides, spaced-repetition flashcards and practice tests, runs study rooms over FaceTime, and coaches you for interviews. Free 3-day trial, then a one-time $4.99 unlock.',
-  openGraph: {
-    title: 'Off the Page: Hear it. Study it. Land the job.',
+  ...pageMetadata({
+    title: 'Off the Page: Read Aloud, Study & Interview Prep | 614 Restore',
     description:
+      'Off the Page for iPhone and iPad reads anything aloud, records lectures, turns notes into study guides, spaced-repetition flashcards and practice tests, runs study rooms over FaceTime, and coaches you for interviews. Free 3-day trial, then a one-time $4.99 unlock.',
+    path: '/software/offthepage',
+    image: OFF_THE_PAGE_SHARE_IMAGE,
+    shareTitle: 'Off the Page: Hear it. Study it. Land the job.',
+    shareDescription:
       'Read aloud, lecture recording, flashcards, practice tests, FaceTime study rooms and interview coaching in one app. Pay once, no subscription.',
-    url: 'https://614restore.com/software/offthepage',
-    images: ['/images/offthepage/listen-01.jpg'],
+  }),
+  itunes: { appId: OFF_THE_PAGE_APP_ID },
+}
+
+// Structured data for search results. Keep the price in step with the App Store and the copy below.
+const appJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Off the Page',
+  description:
+    'Reads anything aloud, records lectures, turns notes into study guides, flashcards and practice tests, runs study rooms over FaceTime, and coaches you for interviews.',
+  url: `${SITE_URL}/software/offthepage`,
+  image: `${SITE_URL}/images/offthepage-logo.png`,
+  screenshot: [`${SITE_URL}/images/offthepage/listen-01.jpg`, `${SITE_URL}/images/offthepage/interview-01.jpg`],
+  operatingSystem: 'iOS',
+  applicationCategory: 'EducationalApplication',
+  installUrl: `https://apps.apple.com/us/app/off-the-page/id${OFF_THE_PAGE_APP_ID}`,
+  offers: {
+    '@type': 'Offer',
+    price: '4.99',
+    priceCurrency: 'USD',
+    url: `https://apps.apple.com/us/app/off-the-page/id${OFF_THE_PAGE_APP_ID}`,
   },
+  publisher: { '@id': `${SITE_URL}/#organization` },
 }
 
 type Props = { searchParams: Record<string, string | string[] | undefined> }
@@ -31,9 +55,8 @@ export function generateMetadata({ searchParams }: Props): Metadata {
   const image = `/software/offthepage/card?${shared.query}`
   return {
     ...metadata,
-    metadataBase: new URL('https://614restore.com'),
     title,
-    openGraph: { title, description, url: 'https://614restore.com/software/offthepage', images: [{ url: image, width: 1080, height: 1350 }] },
+    openGraph: { ...metadata.openGraph, title, description, images: [{ url: image, width: 1080, height: 1350 }] },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }
@@ -188,6 +211,7 @@ const faqs = [
 export default function OffThePagePage() {
   return (
     <main className="min-h-screen bg-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(appJsonLd) }} />
       <Navbar />
 
       <section className="pt-32 pb-16 bg-gradient-to-br from-[#1b1030] via-[#3a1660] to-[#5c1352] text-white">

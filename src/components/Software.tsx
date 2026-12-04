@@ -94,9 +94,9 @@ export default function Software() {
             <Sparkles className="w-4 h-4" />
             Innovation
           </span>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-steel-900 mb-4">
+          <h1 className="text-4xl sm:text-5xl font-heading font-bold text-steel-900 mb-4">
             Don&apos;t Like a Tool? <span className="text-red-600">Build a Better One.</span>
-          </h2>
+          </h1>
           <p className="text-steel-500 text-lg max-w-3xl mx-auto">
             Every app here started as a frustration. Jeff used software that missed the mark,
             tried to get things changed, and when that went nowhere — he built his own.

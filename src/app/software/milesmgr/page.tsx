@@ -2,18 +2,17 @@ import { ArrowRight, Mail, ShieldCheck } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import AppStoreButton from '@/components/AppStoreButton'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'MilesMGR: Mileage & Drive Log for iPhone | 614 Restore',
   description:
     'MilesMGR records your drives automatically and turns them into a tax-ready mileage log. Free 5-day trial, then a one-time purchase with no subscription. No account, and your trips stay on your iPhone.',
-  openGraph: {
-    title: 'MilesMGR: Mileage & Drive Log for iPhone',
-    description: 'Every business mile, logged for you. Automatic trip tracking, tax-ready logs, no subscription.',
-    url: 'https://614restore.com/software/milesmgr',
-    images: ['/images/milesmgr/01-every-business-mile.jpg'],
-  },
-}
+  path: '/software/milesmgr',
+  image: { url: '/images/milesmgr/01-every-business-mile.jpg', width: 640, height: 1390, alt: 'MilesMGR dashboard showing business miles and tax deduction' },
+  shareTitle: 'MilesMGR: Mileage & Drive Log for iPhone',
+  shareDescription: 'Every business mile, logged for you. Automatic trip tracking, tax-ready logs, no subscription.',
+})
 
 const APP_STORE_URL =
   'https://apps.apple.com/us/app/milesmgr-mileage-drive-log/id6819932792?pt=82404571&ct=614restore-milesmgr-page'

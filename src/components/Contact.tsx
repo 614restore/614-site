@@ -17,9 +17,9 @@ export default function Contact() {
           <span className="inline-block text-red-600 font-semibold text-sm uppercase tracking-[0.15em] mb-3">
             Get In Touch
           </span>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-steel-900 mb-4">
+          <h1 className="text-4xl sm:text-5xl font-heading font-bold text-steel-900 mb-4">
             Ready to <span className="text-red-600">Get Started</span>?
-          </h2>
+          </h1>
           <p className="text-steel-500 text-lg max-w-2xl mx-auto">
             Whether it&apos;s storm damage, a new roof, or just a question — we&apos;re here to help.
             Reach out for a free, no-obligation inspection and estimate.

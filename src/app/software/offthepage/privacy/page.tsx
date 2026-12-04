@@ -1,10 +1,16 @@
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, pageMetadata } from '@/lib/seo'
 
 export const metadata = {
-  title: 'Off the Page Privacy Policy | 614 Restore',
-  description: 'How Off the Page handles your information: no account, no tracking, and your files stay on your device or in your own iCloud.',
+  ...pageMetadata({
+    title: 'Off the Page Privacy Policy | 614 Restore',
+    description: 'How Off the Page handles your information: no account, no tracking, and your files stay on your device or in your own iCloud.',
+    path: '/software/offthepage/privacy',
+    image: OFF_THE_PAGE_SHARE_IMAGE,
+  }),
+  itunes: { appId: OFF_THE_PAGE_APP_ID },
 }
 
 const SUPPORT_EMAIL = 'devmgr.app@gmail.com'
