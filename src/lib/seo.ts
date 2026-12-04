@@ -15,6 +15,8 @@ export function pageMetadata({
   image = DEFAULT_SHARE_IMAGE,
   shareTitle = title,
   shareDescription = description,
+  locale = 'en_US',
+  languages,
 }: {
   title: string
   description: string
@@ -22,17 +24,21 @@ export function pageMetadata({
   image?: ShareImage
   shareTitle?: string
   shareDescription?: string
+  locale?: 'en_US' | 'es_MX'
+  /** hreflang alternates for a page that has a translation, e.g. { en: '/x', es: '/es/x' }. */
+  languages?: { en: string; es: string }
 }): Metadata {
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(languages && { languages: { ...languages, 'x-default': languages.en } }) },
     openGraph: {
       title: shareTitle,
       description: shareDescription,
       url: path,
       siteName: SITE_NAME,
-      locale: 'en_US',
+      locale,
+      ...(languages && { alternateLocale: locale === 'en_US' ? 'es_MX' : 'en_US' }),
       type: 'website',
       images: [image],
     },
@@ -48,3 +54,16 @@ export function jsonLd(data: object): string {
 // Off the Page on the App Store (id6834362817). Used for the Smart App Banner and the share card on its pages.
 export const OFF_THE_PAGE_APP_ID = '6834362817'
 export const OFF_THE_PAGE_SHARE_IMAGE = { url: '/software/offthepage/share-image', width: 1200, height: 630, alt: 'Off the Page for iPhone and iPad' }
+
+// The Off the Page pages that have a Spanish version: English path → Spanish path.
+export const OFF_THE_PAGE_ES_PATHS = {
+  '/software/offthepage': '/es/software/offthepage',
+  '/software/offthepage/privacy': '/es/software/offthepage/privacy',
+  '/software/offthepage/results': '/es/software/offthepage/results',
+} as const
+export type OffThePageEnPath = keyof typeof OFF_THE_PAGE_ES_PATHS
+
+/** The hreflang pair for an Off the Page page, from its English path. */
+export function offThePageLanguages(en: OffThePageEnPath) {
+  return { en, es: OFF_THE_PAGE_ES_PATHS[en] }
+}

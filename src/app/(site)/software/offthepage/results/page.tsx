@@ -3,10 +3,11 @@ import { Trophy } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import AppStoreButton from '@/components/AppStoreButton'
+import LanguageSwitch from '@/components/LanguageSwitch'
 import { TRACKS, TRACK_TITLES } from '@/lib/offthepage/daily'
 import { highScore } from '@/lib/offthepage/scores'
 import { formatDate } from '../_daily/share'
-import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, pageMetadata } from '@/lib/seo'
+import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, offThePageLanguages, pageMetadata } from '@/lib/seo'
 
 // Refreshed every minute: the High Score list doesn't need to be live to the second.
 export const revalidate = 60
@@ -17,6 +18,7 @@ export const metadata = {
     description: 'The highest Off the Page Daily Challenge score posted today on Sell It, Explain It and Interview It. Post yours from the iPhone app.',
     path: '/software/offthepage/results',
     image: OFF_THE_PAGE_SHARE_IMAGE,
+    languages: offThePageLanguages('/software/offthepage/results'),
   }),
   itunes: { appId: OFF_THE_PAGE_APP_ID },
 }
@@ -44,6 +46,7 @@ export default async function ResultsPage() {
       <Navbar />
       <section className="pt-32 pb-12 bg-gradient-to-br from-[#1b1030] via-[#3a1660] to-[#5c1352] text-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <LanguageSwitch current="en" en="/software/offthepage/results" es="/es/software/offthepage/results" className="mb-4 text-white/80" />
           <p className="inline-flex items-center gap-2 text-[#d6fa29] font-semibold mb-3"><Trophy className="w-5 h-5" aria-hidden /> Off the Page Daily Challenge</p>
           <h1 className="text-4xl sm:text-5xl font-heading font-bold">Today’s High Score</h1>
           <p className="mt-4 text-white/80">

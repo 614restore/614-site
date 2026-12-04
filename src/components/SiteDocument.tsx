@@ -1,8 +1,7 @@
-import type { Metadata } from 'next'
 import { Inter, Oswald } from 'next/font/google'
 import Script from 'next/script'
-import './globals.css'
-import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_URL, jsonLd } from '@/lib/seo'
+import '@/app/globals.css'
+import { SITE_NAME, SITE_URL, jsonLd } from '@/lib/seo'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-body' })
 const oswald = Oswald({
@@ -10,16 +9,6 @@ const oswald = Oswald({
   variable: '--font-heading',
   weight: ['400', '500', '600', '700'],
 })
-
-// Defaults for every page. Each page sets its own title, description, canonical URL and share card (see lib/seo).
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: '614 Restore | Columbus, Ohio Roofing & Restoration',
-  description:
-    'Columbus, Ohio\'s trusted roofing, siding, gutters, and storm restoration company. Fully licensed & insured. Call (614) 808-8899 for a free estimate.',
-  openGraph: { siteName: SITE_NAME, locale: 'en_US', type: 'website', images: [DEFAULT_SHARE_IMAGE] },
-  twitter: { card: 'summary_large_image', images: [DEFAULT_SHARE_IMAGE.url] },
-}
 
 const organization = {
   '@context': 'https://schema.org',
@@ -34,9 +23,10 @@ const organization = {
   areaServed: 'Columbus, Ohio and Central Ohio',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** The <html> document shared by the English and Spanish root layouts: fonts, the organization's JSON-LD and the site-wide scripts. */
+export default function SiteDocument({ lang, children }: { lang: 'en' | 'es'; children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang={lang}>
       <body className={`${inter.variable} ${oswald.variable} antialiased`}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
         {children}

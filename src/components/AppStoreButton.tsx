@@ -15,6 +15,8 @@ type Props = {
   app: string
   placement: string
   className?: string
+  /** Small line above "App Store". */
+  label?: string
 }
 
 // Visitors from an ad arrive with ?utm_source=chatgpt (or facebook, etc.). Swapping the App Store
@@ -27,7 +29,7 @@ function adSource(): string | null {
 
 // App Store link that also records a Meta Pixel event and a Google Analytics event (app_store_click),
 // so ad clicks that reach the App Store can be counted.
-export default function AppStoreButton({ href, app, placement, className = '' }: Props) {
+export default function AppStoreButton({ href, app, placement, className = '', label = 'Download on the' }: Props) {
   const [link, setLink] = useState(href)
   const [source, setSource] = useState<string | null>(null)
 
@@ -54,7 +56,7 @@ export default function AppStoreButton({ href, app, placement, className = '' }:
     >
       <Download className="w-6 h-6" />
       <span className="text-left leading-tight">
-        <span className="block text-xs font-normal opacity-80">Download on the</span>
+        <span className="block text-xs font-normal opacity-80">{label}</span>
         <span className="block text-lg">App Store</span>
       </span>
     </a>
