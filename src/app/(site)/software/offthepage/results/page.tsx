@@ -5,7 +5,8 @@ import Footer from '@/components/Footer'
 import AppStoreButton from '@/components/AppStoreButton'
 import LanguageSwitch from '@/components/LanguageSwitch'
 import { TRACKS, TRACK_TITLES } from '@/lib/offthepage/daily'
-import { highScore } from '@/lib/offthepage/scores'
+import { dayScores } from '@/lib/offthepage/scores'
+import TrackScores from '@/components/TrackScores'
 import { formatDate } from '../_daily/share'
 import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, offThePageLanguages, pageMetadata } from '@/lib/seo'
 
@@ -15,7 +16,7 @@ export const revalidate = 60
 export const metadata = {
   ...pageMetadata({
     title: 'Today’s High Score | Off the Page Daily Challenge',
-    description: 'The highest Off the Page Daily Challenge score posted today on Sell It, Explain It and Interview It. Post yours from the iPhone app.',
+    description: 'Every Off the Page Daily Challenge score posted today, best first, on Sell It, Explain It and Interview It. Post yours from the iPhone app.',
     path: '/software/offthepage/results',
     image: OFF_THE_PAGE_SHARE_IMAGE,
     languages: offThePageLanguages('/software/offthepage/results'),
@@ -32,12 +33,20 @@ function recentDates(now = new Date()): string[] {
   return [day(0), day(1)]
 }
 
+const EN_LABELS = {
+  best: 'Best',
+  anonymous: 'Anonymous',
+  empty: 'No one has posted yet. Be the first.',
+  bestAria: (score: number) => `High score ${score}`,
+  more: (count: number) => `and ${count} more`,
+}
+
 export default async function ResultsPage() {
   const dates = recentDates()
   const days = await Promise.all(
     dates.map(async (date) => ({
       date,
-      tracks: await Promise.all(TRACKS.map(async (track) => ({ track, high: await highScore(date, track) }))),
+      tracks: await Promise.all(TRACKS.map(async (track) => ({ track, scores: await dayScores(date, track) }))),
     })),
   )
 
@@ -50,7 +59,7 @@ export default async function ResultsPage() {
           <p className="inline-flex items-center gap-2 text-[#d6fa29] font-semibold mb-3"><Trophy className="w-5 h-5" aria-hidden /> Off the Page Daily Challenge</p>
           <h1 className="text-4xl sm:text-5xl font-heading font-bold">Today’s High Score</h1>
           <p className="mt-4 text-white/80">
-            The best score posted from the iPhone app today on each track. Players choose whether to post, and only a score and an optional short name are shown.
+            Every score posted from the iPhone app today on each track, best first. Players choose whether to post, and only a score and an optional short name are shown.
           </p>
         </div>
       </section>
@@ -60,18 +69,8 @@ export default async function ResultsPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <h2 className="text-xl font-heading font-bold mb-4">{index === 0 ? 'Today' : 'Yesterday'} · {formatDate(day.date)}</h2>
             <div className="grid sm:grid-cols-3 gap-4">
-              {day.tracks.map(({ track, high }) => (
-                <div key={track} className="rounded-2xl border border-steel-200 p-5">
-                  <p className="text-sm font-semibold text-steel-500">{TRACK_TITLES[track]}</p>
-                  {high ? (
-                    <>
-                      <p className="mt-2 text-5xl font-heading font-bold text-[#3a1660]" aria-label={`High score ${high.score}`}>{high.score}</p>
-                      <p className="mt-1 text-steel-600">{high.nick || 'Anonymous'}</p>
-                    </>
-                  ) : (
-                    <p className="mt-3 text-steel-500">No one has posted yet. Be the first.</p>
-                  )}
-                </div>
+              {day.tracks.map(({ track, scores }) => (
+                <TrackScores key={track} title={TRACK_TITLES[track]} scores={scores} labels={EN_LABELS} />
               ))}
             </div>
           </div>

@@ -5,7 +5,8 @@ import Footer from '@/components/Footer'
 import AppStoreButton from '@/components/AppStoreButton'
 import LanguageSwitch from '@/components/LanguageSwitch'
 import { TRACKS, TRACK_TITLES } from '@/lib/offthepage/daily'
-import { highScore } from '@/lib/offthepage/scores'
+import { dayScores } from '@/lib/offthepage/scores'
+import TrackScores from '@/components/TrackScores'
 import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, offThePageLanguages, pageMetadata } from '@/lib/seo'
 
 // Spanish translation of /software/offthepage/results. Same scores, refreshed every minute.
@@ -14,7 +15,7 @@ export const revalidate = 60
 export const metadata = {
   ...pageMetadata({
     title: 'Puntuación más alta de hoy | Reto del Día de Off the Page',
-    description: 'La puntuación más alta del Reto del Día de Off the Page publicada hoy en Sell It, Explain It e Interview It. Publica la tuya desde la app para iPhone.',
+    description: 'Todas las puntuaciones del Reto del Día de Off the Page publicadas hoy, de la más alta a la más baja, en Sell It, Explain It e Interview It. Publica la tuya desde la app para iPhone.',
     path: '/es/software/offthepage/results',
     image: OFF_THE_PAGE_SHARE_IMAGE,
     locale: 'es_MX',
@@ -38,12 +39,20 @@ function formatDateEs(date: string): string {
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('es-MX', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 }
 
+const ES_LABELS = {
+  best: 'La mejor',
+  anonymous: 'Anónimo',
+  empty: 'Nadie ha publicado todavía. Sé el primero.',
+  bestAria: (score: number) => `Puntuación más alta: ${score}`,
+  more: (count: number) => `y ${count} más`,
+}
+
 export default async function ResultsPageEs() {
   const dates = recentDates()
   const days = await Promise.all(
     dates.map(async (date) => ({
       date,
-      tracks: await Promise.all(TRACKS.map(async (track) => ({ track, high: await highScore(date, track) }))),
+      tracks: await Promise.all(TRACKS.map(async (track) => ({ track, scores: await dayScores(date, track) }))),
     })),
   )
 
@@ -56,7 +65,7 @@ export default async function ResultsPageEs() {
           <p className="inline-flex items-center gap-2 text-[#d6fa29] font-semibold mb-3"><Trophy className="w-5 h-5" aria-hidden /> Reto del Día de Off the Page</p>
           <h1 className="text-4xl sm:text-5xl font-heading font-bold">Puntuación más alta de hoy</h1>
           <p className="mt-4 text-white/80">
-            La mejor puntuación publicada hoy desde la app para iPhone en cada categoría. Los jugadores deciden si publican, y solo se muestran una puntuación y un nombre corto opcional.
+            Todas las puntuaciones publicadas hoy desde la app para iPhone en cada categoría, de la más alta a la más baja. Los jugadores deciden si publican, y solo se muestran una puntuación y un nombre corto opcional.
           </p>
         </div>
       </section>
@@ -66,18 +75,8 @@ export default async function ResultsPageEs() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <h2 className="text-xl font-heading font-bold mb-4">{index === 0 ? 'Hoy' : 'Ayer'} · {formatDateEs(day.date)}</h2>
             <div className="grid sm:grid-cols-3 gap-4">
-              {day.tracks.map(({ track, high }) => (
-                <div key={track} className="rounded-2xl border border-steel-200 p-5">
-                  <p className="text-sm font-semibold text-steel-500">{TRACK_TITLES[track]}</p>
-                  {high ? (
-                    <>
-                      <p className="mt-2 text-5xl font-heading font-bold text-[#3a1660]" aria-label={`Puntuación más alta: ${high.score}`}>{high.score}</p>
-                      <p className="mt-1 text-steel-600">{high.nick || 'Anónimo'}</p>
-                    </>
-                  ) : (
-                    <p className="mt-3 text-steel-500">Nadie ha publicado todavía. Sé el primero.</p>
-                  )}
-                </div>
+              {day.tracks.map(({ track, scores }) => (
+                <TrackScores key={track} title={TRACK_TITLES[track]} scores={scores} labels={ES_LABELS} />
               ))}
             </div>
           </div>

@@ -31,7 +31,7 @@ const sections: { id?: string; title: string; body: string[] }[] = [
     title: 'Publicar en la Puntuación más alta de hoy (la app para iPhone)',
     body: [
       'Después de un Reto del Día, la app te pregunta si quieres publicar tu resultado. No se envía nada a menos que decidas publicarlo. Si lo haces, la app envía solo: la categoría (Sell It, Explain It o Interview It), la fecha, tu puntuación de 0 a 100, un nombre corto o iniciales opcionales que tú mismo escribes y un código aleatorio que la app crea por su cuenta. El código aleatorio no es tu Apple ID, el identificador de tu dispositivo ni tu identificador de publicidad, y no está vinculado a tu nombre; solo guardamos una versión codificada de forma irreversible, para que el mismo teléfono pueda publicar una vez al día en cada categoría. Nunca recibimos tu audio, lo que dijiste, tu currículum ni ningún archivo.',
-      'La página de la Puntuación más alta de hoy (614restore.com/es/software/offthepage/results) muestra solo la mejor puntuación publicada ese día en cada categoría y, si el jugador lo escribió, el nombre corto. No se muestra el nombre ni la puntuación de nadie más. Los nombres tienen un máximo de 12 caracteres y se revisan para detectar palabras no permitidas; si un nombre no está permitido, la puntuación aparece como Anónimo. Las puntuaciones las publican los jugadores desde sus propios teléfonos y no se verifican.',
+      'La página de la Puntuación más alta de hoy (614restore.com/es/software/offthepage/results) muestra las puntuaciones publicadas ese día en cada categoría, de la más alta a la más baja (hasta 10 por categoría), cada una con el nombre corto si el jugador lo escribió. No se muestra nada más sobre ningún jugador. Los nombres tienen un máximo de 12 caracteres y se revisan para detectar palabras no permitidas; si un nombre no está permitido, la puntuación aparece como Anónimo. Las puntuaciones las publican los jugadores desde sus propios teléfonos y no se verifican.',
       'También puedes compartir un enlace a tu resultado. Ese enlace lleva solo lo que decidiste incluir: tu puntuación, la categoría y el día y, si eliges esa opción, cuántos intentos hiciste y el comentario de una línea de Zedd. El enlace funciona dondequiera que lo envíes. No lo guardamos, más allá de los registros normales del servidor web.',
       'Las puntuaciones publicadas se eliminan después de unos tres días, no se usan para publicidad y no se venden. Para que eliminemos una puntuación o un nombre publicados, escribe a ' + SUPPORT_EMAIL + ' con la categoría, la fecha y la puntuación.',
     ],
@@ -126,7 +126,7 @@ export default function OffThePagePrivacyEs() {
             <LanguageSwitch current="es" en="/software/offthepage/privacy" es="/es/software/offthepage/privacy" className="text-steel-500" />
           </div>
           <h1 className="text-4xl font-heading font-bold text-steel-900 mt-4 mb-2">Política de privacidad de Off the Page</h1>
-          <p className="text-steel-500 mb-10">Última actualización: 25 de noviembre de 2026</p>
+          <p className="text-steel-500 mb-10">Última actualización: 4 de diciembre de 2026</p>
 
           {sections.map((section) => (
             <section key={section.title} id={section.id} className="mb-8 scroll-mt-28">
