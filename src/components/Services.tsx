@@ -60,9 +60,9 @@ export default function Services() {
           <span className="inline-block text-red-600 font-semibold text-sm uppercase tracking-[0.15em] mb-3">
             What We Do
           </span>
-          <h2 className="text-4xl sm:text-5xl font-heading font-bold text-steel-900 mb-4">
+          <h1 className="text-4xl sm:text-5xl font-heading font-bold text-steel-900 mb-4">
             Our <span className="text-red-600">Services</span>
-          </h2>
+          </h1>
           <p className="text-steel-500 text-lg max-w-2xl mx-auto">
             From a single shingle repair to full storm restoration — we&apos;ve got you covered.
             Every project gets the same level of care and attention.

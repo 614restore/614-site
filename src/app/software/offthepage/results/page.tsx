@@ -1,4 +1,3 @@
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Trophy } from 'lucide-react'
 import Navbar from '@/components/Navbar'
@@ -7,13 +6,19 @@ import AppStoreButton from '@/components/AppStoreButton'
 import { TRACKS, TRACK_TITLES } from '@/lib/offthepage/daily'
 import { highScore } from '@/lib/offthepage/scores'
 import { formatDate } from '../_daily/share'
+import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, pageMetadata } from '@/lib/seo'
 
 // Refreshed every minute: the High Score list doesn't need to be live to the second.
 export const revalidate = 60
 
-export const metadata: Metadata = {
-  title: 'Today’s High Score | Off the Page Daily Challenge',
-  description: 'The highest Off the Page Daily Challenge score posted today on Sell It, Explain It and Interview It. Post yours from the iPhone app.',
+export const metadata = {
+  ...pageMetadata({
+    title: 'Today’s High Score | Off the Page Daily Challenge',
+    description: 'The highest Off the Page Daily Challenge score posted today on Sell It, Explain It and Interview It. Post yours from the iPhone app.',
+    path: '/software/offthepage/results',
+    image: OFF_THE_PAGE_SHARE_IMAGE,
+  }),
+  itunes: { appId: OFF_THE_PAGE_APP_ID },
 }
 
 const APP_STORE_URL = 'https://apps.apple.com/us/app/off-the-page/id6834362817?pt=82404571&ct=614restore-offthepage-results'
