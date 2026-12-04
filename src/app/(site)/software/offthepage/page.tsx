@@ -4,9 +4,10 @@ import { ArrowRight, Check, FileDown, Mail, ShieldCheck } from 'lucide-react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import AppStoreButton from '@/components/AppStoreButton'
+import LanguageSwitch from '@/components/LanguageSwitch'
 import DailyChallenge from './_daily/DailyChallenge'
 import { shareParams } from './_daily/share'
-import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, SITE_URL, jsonLd, pageMetadata } from '@/lib/seo'
+import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, SITE_URL, jsonLd, offThePageLanguages, pageMetadata } from '@/lib/seo'
 
 const metadata: Metadata = {
   ...pageMetadata({
@@ -15,6 +16,7 @@ const metadata: Metadata = {
       'Off the Page for iPhone and iPad reads anything aloud, records lectures, turns notes into study guides, spaced-repetition flashcards and practice tests, runs study rooms over FaceTime, and coaches you for interviews. Free 3-day trial, then a one-time $4.99 unlock.',
     path: '/software/offthepage',
     image: OFF_THE_PAGE_SHARE_IMAGE,
+    languages: offThePageLanguages('/software/offthepage'),
     shareTitle: 'Off the Page: Hear it. Study it. Land the job.',
     shareDescription:
       'Read aloud, lecture recording, flashcards, practice tests, FaceTime study rooms and interview coaching in one app. Pay once, no subscription.',
@@ -217,6 +219,7 @@ export default function OffThePagePage() {
       <section className="pt-32 pb-16 bg-gradient-to-br from-[#1b1030] via-[#3a1660] to-[#5c1352] text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
           <div className="text-center lg:text-left">
+            <div className="mb-6"><LanguageSwitch current="en" en="/software/offthepage" es="/es/software/offthepage" className="text-white/80" /></div>
             <img
               src="/images/offthepage-logo.png"
               alt="Off the Page"

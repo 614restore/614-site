@@ -12,6 +12,9 @@ const PAGES: { path: string; changeFrequency: 'daily' | 'weekly' | 'monthly' | '
   { path: '/software/offthepage', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/software/offthepage/results', changeFrequency: 'daily', priority: 0.5 },
   { path: '/software/offthepage/privacy', changeFrequency: 'yearly', priority: 0.3 },
+  { path: '/es/software/offthepage', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/es/software/offthepage/results', changeFrequency: 'daily', priority: 0.4 },
+  { path: '/es/software/offthepage/privacy', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/software/milesmgr', changeFrequency: 'monthly', priority: 0.7 },
 ]
 

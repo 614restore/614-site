@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, pageMetadata } from '@/lib/seo'
+import LanguageSwitch from '@/components/LanguageSwitch'
+import { OFF_THE_PAGE_APP_ID, OFF_THE_PAGE_SHARE_IMAGE, offThePageLanguages, pageMetadata } from '@/lib/seo'
 
 export const metadata = {
   ...pageMetadata({
@@ -9,6 +10,7 @@ export const metadata = {
     description: 'How Off the Page handles your information: no account, no tracking, and your files stay on your device or in your own iCloud.',
     path: '/software/offthepage/privacy',
     image: OFF_THE_PAGE_SHARE_IMAGE,
+    languages: offThePageLanguages('/software/offthepage/privacy'),
   }),
   itunes: { appId: OFF_THE_PAGE_APP_ID },
 }
@@ -115,9 +117,12 @@ export default function OffThePagePrivacy() {
       <Navbar />
       <article className="pt-32 pb-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/software/offthepage" className="text-red-600 text-sm font-semibold">
-            ← Off the Page
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link href="/software/offthepage" className="text-red-600 text-sm font-semibold">
+              ← Off the Page
+            </Link>
+            <LanguageSwitch current="en" en="/software/offthepage/privacy" es="/es/software/offthepage/privacy" className="text-steel-500" />
+          </div>
           <h1 className="text-4xl font-heading font-bold text-steel-900 mt-4 mb-2">Off the Page Privacy Policy</h1>
           <p className="text-steel-500 mb-10">Last updated November 25, 2026</p>
 
