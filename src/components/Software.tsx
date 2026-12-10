@@ -57,7 +57,7 @@ const tools = [
       'Tax-ready mileage reports',
       'One-time purchase, no subscription',
     ],
-    offer: 'Free to try for 5 days · $2.99 once',
+    offer: 'Free to try for 5 days · $4.99 once',
     link: '/software/milesmgr',
     external: false,
     cta: 'See MilesMGR →',
