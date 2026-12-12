@@ -1,4 +1,6 @@
-import { Phone, Fan, Sun, Users, CheckCircle2, CloudLightning, ShieldCheck, Clock } from 'lucide-react'
+'use client'
+import { useState } from 'react'
+import { Phone, Fan, Sun, Users, CheckCircle2, CloudLightning, ShieldCheck, Clock, Gift, Loader2 } from 'lucide-react'
 
 const tuneUpItems = [
   'New mesh & spline replacement',
@@ -26,6 +28,168 @@ const claimSteps = [
   'We guide you through the entire claims process, start to finish',
   'Insurers don’t always pay what they owe — we make sure yours does',
 ]
+
+type ReferralStatus = 'idle' | 'submitting' | 'success' | 'error'
+
+function ReferralForm() {
+  const [open, setOpen] = useState(false)
+  const [status, setStatus] = useState<ReferralStatus>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
+  const [form, setForm] = useState({
+    referrerName: '',
+    referrerPhone: '',
+    neighborName: '',
+    neighborPhone: '',
+    neighborAddress: '',
+    notes: '',
+  })
+
+  const update = (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((prev) => ({ ...prev, [field]: e.target.value }))
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setStatus('submitting')
+    setErrorMsg('')
+    try {
+      const res = await fetch('/api/referral', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data?.error || 'Something went wrong.')
+      setStatus('success')
+    } catch (err) {
+      setStatus('error')
+      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong. Please call us instead.')
+    }
+  }
+
+  if (!open) {
+    return (
+      <button
+        onClick={() => setOpen(true)}
+        title="Hover or tap to refer a neighbor and get paid"
+        className="group inline-flex items-center justify-center gap-2 bg-black hover:bg-steel-900 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-2xl hover:scale-105"
+      >
+        <Gift className="w-5 h-5 text-red-500 group-hover:scale-110 transition-transform" />
+        Refer a Neighbor &amp; Get Paid
+      </button>
+    )
+  }
+
+  if (status === 'success') {
+    return (
+      <div className="bg-white rounded-2xl p-8 max-w-lg mx-auto text-left shadow-xl">
+        <CheckCircle2 className="w-12 h-12 text-green-500 mb-4" />
+        <h3 className="text-xl font-heading font-bold text-steel-900 mb-2">Referral submitted!</h3>
+        <p className="text-steel-600">
+          Thanks! We&apos;ll reach out to your neighbor, and we&apos;ll contact you about your $100 Visa gift
+          card as soon as their job qualifies.
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white rounded-2xl p-6 sm:p-8 max-w-lg mx-auto text-left shadow-xl space-y-5"
+    >
+      <div>
+        <h3 className="text-xl font-heading font-bold text-steel-900 mb-1">Refer a Neighbor</h3>
+        <p className="text-steel-500 text-sm">
+          Tell us who to call. We&apos;ll follow up with your neighbor directly.
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        <p className="text-xs font-bold uppercase tracking-wide text-steel-400">Your info (so we can pay you)</p>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <input
+            type="text"
+            required
+            value={form.referrerName}
+            onChange={update('referrerName')}
+            placeholder="Your name *"
+            className="w-full px-4 py-3 bg-steel-50 border border-steel-300 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition text-steel-900"
+          />
+          <input
+            type="tel"
+            required
+            value={form.referrerPhone}
+            onChange={update('referrerPhone')}
+            placeholder="Your phone *"
+            className="w-full px-4 py-3 bg-steel-50 border border-steel-300 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition text-steel-900"
+          />
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <p className="text-xs font-bold uppercase tracking-wide text-steel-400">Your neighbor&apos;s info</p>
+        <div className="grid sm:grid-cols-2 gap-3">
+          <input
+            type="text"
+            required
+            value={form.neighborName}
+            onChange={update('neighborName')}
+            placeholder="Neighbor's name *"
+            className="w-full px-4 py-3 bg-steel-50 border border-steel-300 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition text-steel-900"
+          />
+          <input
+            type="tel"
+            required
+            value={form.neighborPhone}
+            onChange={update('neighborPhone')}
+            placeholder="Neighbor's phone *"
+            className="w-full px-4 py-3 bg-steel-50 border border-steel-300 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition text-steel-900"
+          />
+        </div>
+        <input
+          type="text"
+          value={form.neighborAddress}
+          onChange={update('neighborAddress')}
+          placeholder="Neighbor's address (optional)"
+          className="w-full px-4 py-3 bg-steel-50 border border-steel-300 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition text-steel-900"
+        />
+        <textarea
+          rows={2}
+          value={form.notes}
+          onChange={update('notes')}
+          placeholder="Anything we should know? (optional)"
+          className="w-full px-4 py-3 bg-steel-50 border border-steel-300 rounded-xl focus:border-red-500 focus:ring-2 focus:ring-red-500/20 outline-none transition resize-none text-steel-900"
+        />
+      </div>
+
+      {status === 'error' && <p className="text-red-600 text-sm font-medium">{errorMsg}</p>}
+
+      <div className="flex items-center gap-3">
+        <button
+          type="submit"
+          disabled={status === 'submitting'}
+          className="flex-1 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white px-6 py-3.5 rounded-xl font-bold transition-all"
+        >
+          {status === 'submitting' ? (
+            <>
+              <Loader2 className="w-5 h-5 animate-spin" /> Submitting...
+            </>
+          ) : (
+            'Submit Referral'
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          className="px-5 py-3.5 rounded-xl font-semibold text-steel-500 hover:bg-steel-100 transition-all"
+        >
+          Cancel
+        </button>
+      </div>
+      <p className="text-center text-steel-400 text-xs">We&apos;ll never share your information.</p>
+    </form>
+  )
+}
 
 export default function Offers() {
   return (
@@ -220,9 +384,14 @@ export default function Offers() {
           <h2 className="text-2xl sm:text-3xl font-heading font-bold text-white mb-3">
             Neighbor Referral Program
           </h2>
-          <p className="text-red-50">
+          <p className="text-red-50 mb-3">
             Love your new screens or window tint? Refer a neighbor to 614 Restore and get rewarded when they book!
           </p>
+          <p className="text-white font-bold text-lg mb-8">
+            Get a $100 Visa gift card for any referral that gets 4&ndash;8 screens serviced, or any larger service or
+            package.
+          </p>
+          <ReferralForm />
         </div>
       </section>
     </>
