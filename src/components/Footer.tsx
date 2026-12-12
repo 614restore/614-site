@@ -46,6 +46,7 @@ export default function Footer() {
             <h4 className="font-heading font-bold text-white text-lg mb-4">Quick Links</h4>
             <ul className="space-y-2 text-sm">
               <li><Link href="/" className="hover:text-red-400 transition">Home</Link></li>
+              <li><Link href="/offers" className="hover:text-red-400 transition">End-of-Year Offers</Link></li>
               <li><Link href="/about" className="hover:text-red-400 transition">About Us</Link></li>
               <li><Link href="/services" className="hover:text-red-400 transition">Services</Link></li>
               <li><Link href="/software" className="hover:text-red-400 transition">Our Software</Link></li>
