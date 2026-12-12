@@ -94,9 +94,20 @@ export default function Offers() {
       </section>
 
       {/* Same-day screen replacement pricing */}
-      <section className="py-20 bg-red-600">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section
+        className="py-20 relative overflow-hidden"
+        style={{ background: 'linear-gradient(160deg, #7f1d1d 0%, #b91c1c 45%, #14532d 100%)' }}
+      >
+        <div
+          className="absolute inset-0 opacity-[0.08] pointer-events-none"
+          style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1.5px, transparent 1.5px)', backgroundSize: '26px 26px' }}
+        />
+        <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-amber-300 via-emerald-400 to-amber-300" />
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-10">
+            <span className="inline-block text-amber-200 font-semibold text-sm uppercase tracking-[0.15em] mb-3">
+              🎄 Holiday Pricing
+            </span>
             <h2 className="text-3xl sm:text-4xl font-heading font-bold text-white mb-3">
               Same-Day Window Screen Replacements
             </h2>
@@ -105,7 +116,7 @@ export default function Offers() {
             </p>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl shadow-lg">
+          <div className="overflow-x-auto rounded-2xl shadow-lg ring-1 ring-amber-300/30">
             <table className="w-full border-collapse">
               <thead>
                 <tr className="bg-black text-white">
@@ -118,13 +129,13 @@ export default function Offers() {
                 {pricingTiers.map((tier) => (
                   <tr
                     key={tier.range}
-                    className={tier.highlight ? 'bg-steel-900 font-bold' : 'bg-steel-950 border-b border-red-600/30'}
+                    className={tier.highlight ? 'bg-emerald-900 font-bold' : 'bg-steel-950 border-b border-amber-300/20'}
                   >
                     <td className="px-6 py-4 text-white">
                       {tier.range}
                       {tier.highlight && (
-                        <span className="ml-2 inline-block bg-red-600 text-white text-xs uppercase tracking-wide px-2 py-0.5 rounded-full align-middle">
-                          Best Value
+                        <span className="ml-2 inline-block bg-amber-400 text-steel-950 text-xs uppercase tracking-wide px-2 py-0.5 rounded-full align-middle">
+                          🎄 Best Value
                         </span>
                       )}
                     </td>
