@@ -1,4 +1,4 @@
-import { Home, Layers, Droplets, CloudLightning, FileCheck, Wrench } from 'lucide-react'
+import { Home, Layers, Droplets, CloudLightning, FileCheck, Wrench, Fan } from 'lucide-react'
 import Link from 'next/link'
 
 const services = [
@@ -16,7 +16,7 @@ const services = [
     href: '/portfolio?cat=commercial',
     description:
       'Flat roofs, TPO, EPDM, and modified bitumen systems for businesses. Minimize downtime with efficient project management and quality craftsmanship.',
-    image: '/images/work-1.jpg',
+    image: '/images/IMG_8403.JPG',
   },
   {
     icon: Layers,
@@ -50,6 +50,16 @@ const services = [
       "We guide you through the entire insurance process — from inspection to final payment. Insurance companies are notorious for trying to get out of paying what you're owed. We make sure that doesn't happen.",
     image: '/images/drone-aerial-1.jpg',
   },
+  {
+    icon: Fan,
+    title: 'Window Services',
+    href: '/offers',
+    description:
+      'Same-day window screen replacement, tune-ups, and window tint upgrades — solar/UV film, privacy film, and blackout options. Pick up and reinstall included.',
+    image: null,
+    cta: 'See Offer & Pricing →',
+    badge: 'Screens & Tint',
+  },
 ]
 
 export default function Services() {
@@ -79,11 +89,22 @@ export default function Services() {
                 className="group bg-white rounded-2xl shadow-lg hover:shadow-2xl overflow-hidden transition-all duration-300 hover:-translate-y-2 block"
               >
                 <div className="h-48 overflow-hidden relative">
-                  <img
-                    src={service.image}
-                    alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
+                  {service.image ? (
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-steel-900 via-steel-900 to-red-900 flex items-center justify-center relative group-hover:scale-110 transition-transform duration-500">
+                      <Icon className="w-16 h-16 text-white/20" strokeWidth={1.5} />
+                      {service.badge && (
+                        <span className="absolute top-4 right-4 bg-red-600 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full shadow-lg">
+                          {service.badge}
+                        </span>
+                      )}
+                    </div>
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-steel-900/60 to-transparent" />
                   <div className="absolute bottom-4 left-4 w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center shadow-lg">
                     <Icon className="w-6 h-6 text-white" />
@@ -98,7 +119,7 @@ export default function Services() {
                     {service.description}
                   </p>
                   <span className="inline-flex items-center gap-1 text-red-600 text-sm font-semibold mt-3 group-hover:gap-2 transition-all">
-                    View projects →
+                    {service.cta ?? 'View projects →'}
                   </span>
                 </div>
               </Link>
