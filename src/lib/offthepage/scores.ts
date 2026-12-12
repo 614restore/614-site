@@ -77,6 +77,37 @@ export async function highScore(date: string, track: Track): Promise<High | null
   }
 }
 
+/** How many posts the High Score page lists per track and day. */
+export const LIST_MAX = 10
+
+export type DayScores = { posts: High[]; total: number }
+
+/** A day's posts for a track, best first (a tie goes to whoever posted first), up to `max`, with the total posted. */
+export async function dayScores(date: string, track: Track, max: number = LIST_MAX): Promise<DayScores> {
+  try {
+    const { blobs } = await list({ prefix: scorePrefix(date, track), limit: 1000 })
+    const scored = blobs
+      .map((b) => ({ pathname: b.pathname, score: scoreOf(b.pathname), at: new Date(b.uploadedAt).getTime() }))
+      .filter((b): b is { pathname: string; score: number; at: number } => b.score !== null)
+      .sort((a, b) => b.score - a.score || a.at - b.at)
+    const posts = await Promise.all(
+      scored.slice(0, max).map(async (b) => {
+        let nick = ''
+        try {
+          const file = await get(b.pathname, { access: 'private', useCache: false })
+          if (file && file.statusCode === 200) nick = cleanNick(JSON.parse(await new Response(file.stream).text()).nick)
+        } catch {
+          nick = ''
+        }
+        return { score: b.score, nick }
+      }),
+    )
+    return { posts, total: scored.length }
+  } catch {
+    return { posts: [], total: 0 }
+  }
+}
+
 /** Scores are only kept for a few days. */
 export const KEEP_DAYS = 3
 
