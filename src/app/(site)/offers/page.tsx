@@ -5,15 +5,15 @@ import Footer from '@/components/Footer'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'End-of-Year Screen & Window Tint Offer | 614 Restore',
+  title: 'Special Offers & Storm Damage Claims | 614 Restore',
   description:
-    'Same-day window screen replacements, screen tune-ups, and window tint upgrades in Columbus, Ohio. Pick up & reinstall included. Call (614) 808-8899.',
+    'End-of-year screen tune-up & window tint deals, plus storm damage inspections and insurance claims assistance for your roof, siding, and gutters in Columbus, Ohio. Call (614) 808-8899.',
   path: '/offers',
 })
 
 export default function OffersPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-black">
       <Navbar />
       <Offers />
       <CTABanner />
